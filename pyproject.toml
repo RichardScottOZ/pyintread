@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyintread"
+version = "0.1.0"
+description = "Clean-room, read-only pure-Python reader for Intrepid Geophysics databases (..DIR, .PD, .PD.vec, .isi, ..LINE, INDEX..INDX)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+export = ["numpy", "pyarrow", "geoh5py"]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+pyintread = "pyintread.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pyintread*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
